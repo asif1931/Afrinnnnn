@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Afriiiiiin ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+* { box-sizing: border-box; }
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
+position: fixed;
+}
+body {
+font-family: 'Segoe UI', sans-serif;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #000 url("background.png") center/cover no-repeat fixed;
+}
+.container {
+text-align: center;
+background: rgba(255, 255, 255, 0.92);
+backdrop-filter: blur(10px);
+padding: 30px;
+border-radius: 25px;
+box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+width: 85%;
+max-width: 400px;
+z-index: 2;
+position: relative;
+}
+h1 { color: #ff2e63; text-shadow: 0 0 10px rgba(255, 46, 99, 0.3); font-size: 1.6rem; margin-bottom: 10px; }
+#countdown { font-size: 18px; margin: 10px 0; font-weight: bold; color: #ff2e63; }
+#typingText { font-size: 16px; min-height: 24px; color: #333; margin-bottom: 10px; }
+.buttons { margin-top: 20px; position: relative; height: 160px; width: 100%; }
+button {
+padding: 12px 25px;
+font-size: 18px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+position: absolute;
+transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+touch-action: none;
+}
+#yes { left: 10%; background: #ff2e63; color: white; z-index: 10; font-weight: bold; }
+#no { right: 10%; background: #444; color: white; }
+#celebration { display: none; }
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 1000; color: white; text-align: center; }
+#startScreen { background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); padding: 20px; }
+#startScreen button { position: relative; left: unset; right: unset; margin-top: 20px; background: #ff2e63; color: white; box-shadow: 0 0 20px #ff2e63; }
+#hackScreen { background: black; font-family: 'Courier New', monospace; display: none; padding: 20px; }
+#loveMeter { width: 100%; height: 12px; background: #ffd1dc; border-radius: 10px; margin-top: 15px; overflow: hidden; }
+#loveFill { height: 100%; width: 0%; background: #ff2e63; transition: width 0.3s; }
+.heart { position: fixed; bottom: -50px; animation: floatUp linear forwards; z-index: 1; pointer-events: none; }
+@keyframes floatUp { to { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+.glitch { animation: glitch 0.3s infinite; }
+@keyframes glitch { 0% { transform: translate(0); } 25% { transform: translate(-1px, 1px); } 50% { transform: translate(1px, -1px); } 100% { transform: translate(0); } }
+img { max-width: 90%; max-height: 180px; border-radius: 15px; margin-top: 10px; object-fit: cover; border: 3px solid #ff2e63; }
+</style>
+</head>
+<body>
+
+<div id="startScreen" class="screen">
+<h2 style="font-size: 24px;">Afrin, I have a question... 💖</h2>
+<button onclick="startExperience()">Click to open</button>
+</div>
+
+<div id="hackScreen" class="screen"><div id="hackText" style="font-size: 18px; line-height: 1.6; text-align: left;"></div></div>
+
+<audio id="music" loop><source src="music.mp3"></audio>
+<audio id="boom"><source src="boom.mp3"></audio>
+
+<div class="container" id="main" style="display:none">
+<h1 class="glitch">Afrin, will you please forgive me??? 🥺🥺🥺</h1>
+<div id="countdown"></div>
+<div id="typingText"></div>
+<div id="loveMeter"><div id="loveFill"></div></div>
+<img src="photo.jpg" alt="A photo of us">
+<div class="buttons" id="area">
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+</div>
+</div>
+
+<div class="container" id="celebration">
+<h1 style="font-size: 2rem;">SHE SAID YES! 💕</h1>
+<p style="color: #333; font-weight: 500;">You've made me the luckiest person ever! ❤️</p>
+<img src="celebrate.jpg" alt="Celebration!">
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const area = document.getElementById('area');
+
+function startExperience(){
+if (document.documentElement.requestFullscreen) {
+document.documentElement.requestFullscreen();
+} else if (document.documentElement.webkitRequestFullscreen) {
+document.documentElement.webkitRequestFullscreen();
+}
+music.volume = 0;
+music.play();
+startScreen.style.display = "none";
+startHack();
+fadeMusic();
+}
+
+function fadeMusic(){
+let v = 0;
+let f = setInterval(() => { v += 0.02; music.volume = v; if(v >= 1) clearInterval(f); }, 120);
+}
+
+function startHack(){
+hackScreen.style.display = "flex";
+const lines = [
+"> Initializing love protocol...",
+"> Bypassing 'Just Friends' firewall...",
+"> Accessing secret memories...",
+"> Connection established: Hello, Afrin ❤️"
+];
+let i = 0;
+(function next(){
+if(i < lines.length){
+hackText.innerHTML += lines[i] + "<br>";
+i++;
+setTimeout(next, 900);
+} else {
+setTimeout(() => {
+hackScreen.style.display = "none";
+main.style.display = "block";
+startCountdown();
+typeMessage();
+}, 1200);
+}
+})();
+}
+
+function startCountdown(){
+let n = 3;
+countdown.innerHTML = "Opening in " + n;
+let int = setInterval(() => {
+n--;
+countdown.innerHTML = n > 0 ? "Opening in " + n : "Ready... ❤️";
+if(n <= 0) clearInterval(int);
+}, 1000);
+}
+
+function typeMessage(){
+const msg = "Afrin, I really like you... will you?";
+let t = 0;
+typingText.innerHTML = "";
+(function type(){ if(t < msg.length){ typingText.innerHTML += msg[t++]; setTimeout(type, 50); } })();
+}
+
+setInterval(() => {
+let h = document.createElement("div");
+h.className = "heart";
+h.style.left = Math.random() * 100 + "vw";
+h.style.fontSize = (15 + Math.random() * 25) + "px";
+h.innerHTML = ["❤️", "💖", "💝"][Math.floor(Math.random() * 3)];
+document.body.appendChild(h);
+setTimeout(() => h.remove(), 6000);
+}, 450);
+
+let scale = 1;
+let love = 0;
+
+function handleRunaway() {
+moveNo();
+scale += 0.15;
+yesBtn.style.transform = `scale(${scale})`;
+love = Math.min(100, love + 5);
+loveFill.style.width = love + "%";
+}
+
+document.addEventListener("mousemove", (e) => {
+const r = noBtn.getBoundingClientRect();
+const d = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+if(d < 110) handleRunaway();
+});
+
+noBtn.addEventListener("touchstart", (e) => {
+e.preventDefault();
+handleRunaway();
+});
+
+function moveNo(){
+const maxX = area.clientWidth - noBtn.clientWidth;
+const maxY = area.clientHeight - noBtn.clientHeight;
+noBtn.style.left = Math.random() * maxX + "px";
+noBtn.style.top = Math.random() * maxY + "px";
+}
+
+let waitTimer = setTimeout(() => {
+document.body.innerHTML = "<div style='color:white; text-align:center; padding:50px; font-family:sans-serif;'><h1>My heart timed out 💔</h1><p>Don't leave me hanging, Afrin!</p></div>";
+}, 60000);
+
+yesBtn.onclick = () => {
+clearTimeout(waitTimer);
+main.style.display = "none";
+celebration.style.display = "block";
+boom.play();
+let end = Date.now() + 5000;
+(function frame(){
+confetti({ particleCount: 15, spread: 160, startVelocity: 60, origin: { x: Math.random(), y: Math.random() - 0.2 } });
+if(Date.now() < end) requestAnimationFrame(frame);
+})();
+let speech = new SpeechSynthesisUtterance("Afrin said yes!");
+window.speechSynthesis.speak(speech);
+};
+</script>
+</body>
+</html>
